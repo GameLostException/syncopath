@@ -2,6 +2,9 @@
 
 > The obsessive Google Drive syncer for Linux that never sleeps.
 
+> **Historical.** This is the v0.1 design. Requirements and scope now live in
+> [docs/BRD.md](docs/BRD.md); the current architecture is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Architecture
 
 ```

@@ -1,6 +1,6 @@
 # ADR-0002 — Sync by three-way comparison, and split the engine around it
 
-- **Status:** Proposed — needs a decision on the open questions below
+- **Status:** Accepted 2026-12-07 — built in R1 ([spec](../specs/r1-correctness-offline-docs.md))
 - **Date:** 2026-11-09
 
 ## Context
@@ -26,7 +26,16 @@ error handling and UI callbacks in one 1,300-line unit.
    one per call, idempotent), `paths.py` (remote path resolution and the folder
    index), and a thin `sync_engine.py` that wires them.
 
-## Open questions — the owner's call
+## Open questions — settled
+
+All settled on 2026-12-07 by the [BRD](../BRD.md) and the
+[R1 spec](../specs/r1-correctness-offline-docs.md):
+
+- Reset state: no base means compare contents (R1 spec AC-8, AC-9).
+- Conflict copies are uploaded (BR-4, AC-6).
+- No winner by modification time: a conflict always keeps both (BR-4, AC-6).
+
+The original questions are kept below for the record.
 
 - **Deletion semantics — settled 2026-11-09** in the
   [deletion specification](../specs/deletion.md) (safe mode lists and marks deletions until
